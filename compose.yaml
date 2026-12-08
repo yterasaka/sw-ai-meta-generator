@@ -1,0 +1,16 @@
+services:
+  shopware:
+    image: dockware/shopware:6.7.16.2
+    container_name: shopware
+    ports:
+      - "8081:80"
+      - "3316:3306"
+      - "22:22"
+      - "5173:5173"
+      - "9998:9998"
+      - "9999:9999"
+    volumes:
+      - "./:/var/www/html/custom/plugins/YukiTAiMetaGenerator"
+    environment:
+      - PHP_VERSION=8.4
+      - XDEBUG_ENABLED=0
