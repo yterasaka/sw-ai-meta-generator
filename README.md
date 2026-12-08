@@ -67,6 +67,42 @@ Connection failures and API rate-limit responses are handled without causing an 
 - **Meta Description**: 150-160 characters, engaging and descriptive content
 - **Keywords**: 3-5 related SEO keywords (comma-separated)
 
+## Compatibility Tests
+
+Automated checks to verify the plugin against a Shopware version. Requires Docker and `make`.
+
+```bash
+# Check a new Shopware release in a throw-away Dockware container (~4 min)
+make compat SW=6.7.17.0
+
+# Check every tag listed in .compat-versions
+make compat-all
+
+# Run the checks in the running development container (compose.yaml)
+make check            # all checks
+make test             # PHPUnit only (also: make phpstan / make admin-check / make lifecycle)
+```
+
+| Step | What it detects |
+|---|---|
+| `lifecycle` | install / activate / uninstall / reinstall, container compilation, route registration |
+| `phpunit` | missing core services, broken DI wiring, Admin API endpoints, DAL language/locale lookup, Guzzle calls (OpenAI is mocked) |
+| `phpstan` | removed classes / methods / signature changes in the Shopware PHP API (`phpstan-baseline.neon` holds pre-existing findings) |
+| `deprecations` | usage of PHP APIs deprecated in that version (warning only) |
+| `admin` | administration blocks, components, mixins and services declared in `tests/admin-compat.json` (`@deprecated` = warning) |
+
+When a Shopware update is released:
+
+1. Add the Dockware tag to `.compat-versions` and run `make compat SW=<tag>`.
+2. `FAIL` means the plugin breaks on that version; `WARN` means it still works but uses something that will be removed.
+3. If the result is compatible, widen `shopware/core` in `composer.json` if needed.
+
+Notes:
+
+- `make check` runs the plugin lifecycle in the development shop's database (`--keep-user-data` keeps the API key).
+- `ADMIN_BUILD=1` additionally runs `bin/build-administration.sh` (needs npm and regenerates `src/Resources/public/administration`).
+- When the plugin's admin code starts using a new core component, block or service, add it to `tests/admin-compat.json`.
+
 ## License
 
 MIT License

@@ -1,0 +1,74 @@
+{
+    "_comment": "Administration APIs this plugin depends on. Paths are globs relative to vendor/shopware/administration/Resources/app/administration/src. Checked by bin/check-admin-compat.php. warnOnDeprecated lists the symbols the plugin uses; a warning is shown when one of them is marked @deprecated. Update this file whenever the plugin's admin code starts using something new.",
+    "checks": [
+        {
+            "name": "sw-product-seo-form: overridden block sw_product_seo_form_keywords",
+            "usedBy": "extension/sw-product/component/sw-product-seo-form/sw-product-seo-form.html.twig",
+            "path": "module/sw-product/component/sw-product-seo-form/sw-product-seo-form.html.twig",
+            "contains": ["{% block sw_product_seo_form_keywords %}"]
+        },
+        {
+            "name": "sw-product-seo-form: computed `product` (product.name/description/metaTitle/metaDescription/keywords)",
+            "usedBy": "extension/sw-product/component/sw-product-seo-form/index.js",
+            "path": "module/sw-product/component/sw-product-seo-form/index.*",
+            "regex": ["/^\\s*product\\(\\)\\s*\\{/m"],
+            "contains": ["metaTitle", "metaDescription", "keywords"]
+        },
+        {
+            "name": "sw-product-detail-seo still renders <sw-product-seo-form>",
+            "usedBy": "extension/sw-product/component/sw-product-seo-form",
+            "path": "module/sw-product/view/sw-product-detail-seo/sw-product-detail-seo.html.twig",
+            "contains": ["<sw-product-seo-form"]
+        },
+        {
+            "name": "Component <sw-button>",
+            "usedBy": "extension/sw-product/component/sw-product-seo-form/sw-product-seo-form.html.twig",
+            "path": "app/component/base/sw-button/index.*",
+            "warnOnDeprecated": ["export default"]
+        },
+        {
+            "name": "Component <sw-help-text>",
+            "usedBy": "extension/sw-product/component/sw-product-seo-form/sw-product-seo-form.html.twig",
+            "path": "app/component/base/sw-help-text/index.*",
+            "warnOnDeprecated": ["export default"]
+        },
+        {
+            "name": "Component <mt-button> (Meteor) registered globally",
+            "usedBy": "component/ai-meta-generator-test-button/ai-meta-generator-test-button.html.twig",
+            "path": "app/adapter/view/vue.adapter.ts",
+            "contains": ["MtButton"]
+        },
+        {
+            "name": "Mixin `notification` with createNotificationSuccess/createNotificationError",
+            "usedBy": "seo-form override, test-button component",
+            "path": "app/mixin/notification.mixin.*",
+            "contains": ["'notification'", "createNotificationSuccess", "createNotificationError"],
+            "warnOnDeprecated": ["Mixin.register(", "createNotificationSuccess(", "createNotificationError("]
+        },
+        {
+            "name": "Service `systemConfigApiService` with getValues()",
+            "usedBy": "seo-form override, test-button component",
+            "path": "core/service/api/system-config.api.service.*",
+            "contains": ["'systemConfigApiService'", "getValues("],
+            "warnOnDeprecated": ["getValues("]
+        },
+        {
+            "name": "Service `loginService` with getToken()",
+            "usedBy": "service/ai-meta-generator-api.service.js",
+            "path": "core/service/login.service.*",
+            "contains": ["getToken"]
+        },
+        {
+            "name": "Init container `httpClient` (Application.getContainer('init').httpClient)",
+            "usedBy": "service/ai-meta-generator-api.service.js",
+            "path": "app/init-pre/api-services.init.*",
+            "contains": ["initContainer.httpClient"]
+        },
+        {
+            "name": "Application.addServiceProvider()",
+            "usedBy": "service/ai-meta-generator-api.service.js",
+            "path": "core/application.*",
+            "contains": ["addServiceProvider("]
+        }
+    ]
+}

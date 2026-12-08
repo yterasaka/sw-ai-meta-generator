@@ -1,0 +1,18 @@
+# Static analysis against the installed Shopware version.
+# Run inside the Shopware container from the plugin directory (or use `make phpstan`).
+#
+# phpstan-baseline.neon records the findings that existed in the plugin code
+# at the time of setup (missing array value types etc.), so that only *new*
+# errors - e.g. caused by a Shopware update - fail the check.
+includes:
+    - phpstan-baseline.neon
+
+parameters:
+    level: 6
+    paths:
+        - src
+        - tests
+    bootstrapFiles:
+        # Shopware's autoloader (custom/plugins/<Plugin> -> project root)
+        - ../../../vendor/autoload.php
+    tmpDir: .phpstan.cache
