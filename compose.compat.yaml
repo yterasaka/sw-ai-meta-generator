@@ -1,0 +1,14 @@
+# Throw-away Shopware container for compatibility checks (`make compat SW=<dockware tag>`).
+# Separate from compose.yaml so the development container and its database stay untouched.
+# No ports are published, so it can run alongside the development container.
+#
+# The plugin is NOT bind-mounted: on first boot Dockware chowns everything below
+# /var/www/html to 33:33, which would change the owner of the files in this repository.
+# `make compat` copies the plugin into the container once it is healthy instead.
+services:
+  shopware:
+    image: dockware/shopware:${SHOPWARE_VERSION:-6.7.16.2}
+    container_name: shopware-compat
+    environment:
+      - PHP_VERSION=${PHP_VERSION:-8.4}
+      - XDEBUG_ENABLED=0

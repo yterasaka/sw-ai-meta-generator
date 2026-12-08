@@ -1,0 +1,55 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to an undefined method Shopware\\Core\\Framework\\DataAbstractionLayer\\Entity\:\:getLocale\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/Service/MetaGeneratorService.php
+
+		-
+			message: '#^Method YukiTAiMetaGenerator\\Service\\MetaGeneratorService\:\:__construct\(\) has parameter \$languageRepository with generic class Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityRepository but does not specify its types\: TEntityCollection$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Service/MetaGeneratorService.php
+
+		-
+			message: '#^Method YukiTAiMetaGenerator\\Service\\MetaGeneratorService\:\:generateMetadataFromData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/MetaGeneratorService.php
+
+		-
+			message: '#^Method YukiTAiMetaGenerator\\Service\\MetaGeneratorService\:\:testApiConnection\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/MetaGeneratorService.php
+
+		-
+			message: '#^Property YukiTAiMetaGenerator\\Service\\MetaGeneratorService\:\:\$languageRepository with generic class Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityRepository does not specify its types\: TEntityCollection$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Service/MetaGeneratorService.php
+
+		-
+			message: '#^Method YukiTAiMetaGenerator\\Service\\OpenAiService\:\:generateMetadata\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/OpenAiService.php
+
+		-
+			message: '#^Method YukiTAiMetaGenerator\\Service\\OpenAiService\:\:parseResponse\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/OpenAiService.php
+
+		-
+			message: '#^Method YukiTAiMetaGenerator\\Service\\OpenAiService\:\:parseResponse\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/OpenAiService.php
+
+		-
+			message: '#^Method YukiTAiMetaGenerator\\Service\\OpenAiService\:\:testConnection\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Service/OpenAiService.php

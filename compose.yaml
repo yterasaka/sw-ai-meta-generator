@@ -1,0 +1,30 @@
+services:
+  shopware:
+    image: dockware/shopware:6.7.16.2
+    container_name: shopware
+    ports:
+      - "8081:80"
+      - "3316:3306"
+      - "2222:22"
+      - "15173:5173"
+      - "19998:9998"
+      - "19999:9999"
+    volumes:
+      - "./:/var/www/html/custom/plugins/YukiTAiMetaGenerator"
+    environment:
+      - PHP_VERSION=8.4
+      - XDEBUG_ENABLED=0
+    # On its first boot Dockware chowns everything below /var/www/html to www-data (33:33),
+    # including the bind-mounted plugin. Wait until the entrypoint has finished
+    # (/var/www/container.launched) and give the files back to the host user,
+    # keeping them writable for www-data. `docker compose up -d` returns after this hook.
+    post_start:
+      - user: root
+        command:
+          - bash
+          - -c
+          - |
+            until [ -f /var/www/container.launched ]; do sleep 2; done
+            cd /var/www/html/custom/plugins/YukiTAiMetaGenerator
+            chown "$${HOST_UID:-1000}:33" .
+            find . -mindepth 1 -maxdepth 1 ! -name .git -exec chown -R "$${HOST_UID:-1000}:33" {} + -exec chmod -R g+w {} +
